@@ -244,6 +244,17 @@ describe('landing page', () => {
     expect(html).toContain('referrer%3Dshare_code%253D' + code);
     expect(html).toContain(`<meta property="og:url" content="${BASE}/${code}">`);
     expect(html).not.toContain('apps.apple.com');
+    // the topic card itself is a link that opens the app
+    expect(html).toMatch(new RegExp(`<a class="card card-link" href="intent://share\\.studdly\\.app/${code}#Intent`));
+  });
+
+  it('makes the topic card open the app on iOS and leaves it plain on desktop', async () => {
+    const { code } = await createOk(samplePayload());
+    const ios = await (await get(`/${code}`, { headers: { 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)' } })).text();
+    expect(ios).toContain(`<a class="card card-link" href="studdly://share/${code}">`);
+    const desktop = await (await get(`/${code}`, { headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64)' } })).text();
+    expect(desktop).toContain('<section class="card">');
+    expect(desktop).not.toContain('card-link');
   });
 
   it('shows friendly 404 and 410 pages', async () => {

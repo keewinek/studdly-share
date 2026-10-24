@@ -12,6 +12,7 @@ App identifiers (from the app repo): Android `applicationId` **`com.studdly.app`
                 ▼
    Landing page (Worker HTML)
      ├─ preview: title, N lessons, lesson titles, language flag
+     ├─ topic card is tappable too → same target as [Open in Studdly] (Android/iOS only)
      ├─ [Open in Studdly]  (for in-app browsers that don't hand links to apps)
      ├─ [Get it on Google Play] / [Download on the App Store]  (auto-picks by user agent, shows both on desktop)
      └─ small "Report" link

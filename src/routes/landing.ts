@@ -148,6 +148,14 @@ landing.get('/:code', async (c) => {
   const listed = payload.sub_topics.slice(0, MAX_LISTED_LESSONS);
   const more = payload.sub_topics.length - listed.length;
   const openUrl = openInAppUrl(c.env, platform, row.code);
+  const cardInner = `<h1>${escapeHtml(payload.title)}</h1>
+<p class="muted">${escapeHtml(summary)}</p>
+<ol class="lessons">${listed.map((s) => `<li>${escapeHtml(s.title)}</li>`).join('')}</ol>
+${more > 0 ? `<p class="muted more">${escapeHtml(t.andMore(more))}</p>` : ''}`;
+  // The whole topic card opens the app too (same target as the button); desktop has no app to open.
+  const card = openUrl
+    ? `<a class="card card-link" href="${escapeHtml(openUrl)}">${cardInner}</a>`
+    : `<section class="card">${cardInner}</section>`;
   const reasons = Object.entries(t.reasons)
     .map(([key, label]) => `<button type="button" class="reason" data-reason="${key}">${escapeHtml(label)}</button>`)
     .join('');
@@ -160,12 +168,7 @@ landing.get('/:code', async (c) => {
     canonical: shareUrl,
     appArgument: shareUrl,
     body: `<p class="kicker">${escapeHtml(t.sharedWithYou)}</p>
-<section class="card">
-<h1>${escapeHtml(payload.title)}</h1>
-<p class="muted">${escapeHtml(summary)}</p>
-<ol class="lessons">${listed.map((s) => `<li>${escapeHtml(s.title)}</li>`).join('')}</ol>
-${more > 0 ? `<p class="muted more">${escapeHtml(t.andMore(more))}</p>` : ''}
-</section>
+${card}
 <div class="actions">
 ${openUrl ? `<a class="btn primary" href="${escapeHtml(openUrl)}">${escapeHtml(t.openInApp)}</a>` : ''}
 ${storeButtons(c.env, t, platform, row.code)}
