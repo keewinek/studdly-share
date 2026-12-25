@@ -263,8 +263,8 @@ describe('landing page', () => {
     const { code } = await createOk(samplePayload());
     const html = await (await get(`/${code}`)).text();
     expect(html).toContain('mailto:keewinek@gmail.com');
-    expect(html).toContain('/terms');
-    expect(html).toContain('/privacy_policy');
+    expect(html).toContain('https://studdly.app/terms');
+    expect(html).toContain('https://studdly.app/privacy_policy');
     expect(html).not.toContain('undefined');
   });
 
@@ -292,19 +292,34 @@ describe('landing page', () => {
     })).text();
     expect(html).toContain('class="btn-logotype" src="/logotype.png" alt="Studdly"');
     expect(html).toContain('>Otwórz w</span>');
-    expect(html).toContain('<span class="store-name">Google Play</span>');
+    expect(html).toContain('/badges/google-play-pl.png');
+    expect(html).not.toContain('/badges/app-store');
   });
 
-  it('shows both store buttons with brand marks on desktop, with no inline styles', async () => {
+  it('shows both official store badges on desktop, with no inline styles', async () => {
     const { code } = await createOk(samplePayload());
     const html = await (await get(`/${code}`, {
       headers: { 'Accept-Language': 'pl', 'User-Agent': 'Mozilla/5.0 (Macintosh)' },
     })).text();
-    expect(html).toContain('<span class="store-name">Google Play</span>');
-    expect(html).toContain('<span class="store-name">App Store</span>');
-    expect(html).toContain('class="store-logo"');
+    expect(html).toContain('/badges/google-play-pl.png');
+    expect(html).toContain('/badges/app-store-pl.svg');
     // CSP is style-src 'self' — an inline style attribute would be blocked.
     expect(html).not.toMatch(/<[^>]+\sstyle=/);
+  });
+
+  it('ships the store badges of every language it links to', async () => {
+    for (const lang of ['de', 'en', 'es', 'fr', 'hi', 'id', 'pl', 'uk']) {
+      const html = await (await get('/BCDFG', { headers: { 'Accept-Language': lang } })).text();
+      const badges = [...html.matchAll(/src="(\/badges\/[^"]+)"/g)].map((m) => m[1]);
+      expect(badges).toHaveLength(2);
+      for (const badge of badges) expect((await testEnv.ASSETS.fetch(`${BASE}${badge}`)).status, badge).toBe(200);
+    }
+  });
+
+  it('sends a dead link on to the ready topics, only in Polish', async () => {
+    const page = async (lang: string) => (await get('/BCDFG', { headers: { 'Accept-Language': lang } })).text();
+    expect(await page('pl')).toContain('href="https://studdly.app/tematy/">Zobacz gotowe tematy</a>');
+    expect(await page('en')).not.toContain('studdly.app/tematy/');
   });
 
   it('shows friendly 404 and 410 pages', async () => {

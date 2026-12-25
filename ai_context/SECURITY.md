@@ -55,7 +55,7 @@ Retries of an already-created share (same owner secret) don't count against dail
 - Stored per share: content, title, language, counts, sizes, timestamps, app version, owner hash. Nothing that identifies a person by design.
 - Retention: **30 days after creation** (then `410 expired`, payload deleted), or immediately on owner delete / takedown (payload deleted, metadata row kept as a tombstone without content so the code isn't reused and the app gets a clean `410`). Reports are kept 365 days, error events 14 days, daily counters 120 days.
 - **The app's privacy policy must be updated before launch** to mention that sharing uploads the generated learning path (not scans) to Cloudflare, that anyone with the link can see it, and how to request deletion.
-  - Current policy URL: `https://studdly.netlify.app/privacy_policy` (the old `studdly.pl/privacy-policy` URL was dead; the app manifest/plist were updated on 2026-09-26 — also update it in Play Console and App Store Connect).
+  - Current policy URL: `https://studdly.app/privacy_policy` (the old `studdly.pl/privacy-policy` URL was dead; the app manifest/plist were updated on 2026-09-26 — also update it in Play Console and App Store Connect).
 
 ## Content rules the Worker enforces
 

@@ -20,13 +20,14 @@ App identifiers (from the app repo): Android `applicationId` **`com.studdly.app`
 ## 2. Landing page (`GET /{code}`)
 
 - Server-rendered HTML by the Worker. No framework, no client JS except a tiny `report.js` (served from `/public`, CSP `script-src 'self'`).
-- Design = Studdly: background `#000000`, Figtree (self-hosted in `/public/fonts`), text `#F2F0F0`/`#C8C8C8`, ocean CTA `#4D67AA`, radius 12, content max-width 500, 24 px padding, CTA 273×51. Mirror `ai_context/DESIGN_STYLE.md` from the app repo.
+- Design = the same as studdly.app (`keewinek/studdly-landing`, `src/strona.css`): background `#05070B`, Figtree woff2 (self-hosted in `/public/fonts`), text `#F2F0F0`/`#C3C8D1`, raised ocean button `#4D67AA` with a 5 px edge `#31447A`, content max-width 500, 24 px padding. The topic card stays the app's Home row. When the site's look changes, change it here too.
+- Store badges are the official artwork in `/public/badges`, per language: Google Play from https://play.google.com/intl/en_us/badges/ (transparent margin cropped, Ukrainian file is called `ua` there), App Store from https://toolbox.marketingtools.apple.com (no Hindi badge exists, Hindi gets the English one).
 - Language: `Accept-Language` best match among the app's languages, fallback EN. Copy is short and child-friendly ("Kasia shared a topic with you" is **not** possible — we don't know names; use "Someone shared a topic with you!").
 - `<head>`:
   - `<meta name="robots" content="noindex, nofollow">`
   - Open Graph / Twitter: `og:title` = topic title, `og:description` = "12 lessons · 36 quiz questions · Learn it in Studdly", `og:image` = one static branded image from `/public` (no per-share image generation in v1 — CPU budget), `og:url`, `og:site_name` = Studdly.
   - `apple-itunes-app` smart banner meta with `app-argument=https://share.studdly.app/<code>`.
-- Gone/unknown codes → same layout, friendly "This link doesn't work anymore — ask your friend to share it again" + store buttons. Status `404`/`410` (not 200, so crawlers don't cache previews for dead links).
+- Gone/unknown codes → same layout, friendly "This link doesn't work anymore — ask your friend to share it again" + store buttons. Status `404`/`410` (not 200, so crawlers don't cache previews for dead links). In Polish there is also a button to the ready-made topics on studdly.app (`READY_TOPICS_URL`, `readyTopics` in `src/i18n.ts`), so a dead link does not end the visit. Those are Studdly's own topics, not shares, so D15 still holds.
 
 ## 3. Android App Links
 
