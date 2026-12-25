@@ -18,6 +18,8 @@ export interface Env {
   APP_STORE_URL: string;
   PRIVACY_POLICY_URL: string;
   TERMS_URL: string;
+  /** Ready-made topics on studdly.app, offered where a share link is dead. */
+  READY_TOPICS_URL: string;
   /** Published contact address — DSA art. 12, Apple Guideline 1.2. */
   CONTACT_EMAIL: string;
 

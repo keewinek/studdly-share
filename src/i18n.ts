@@ -14,9 +14,6 @@ export interface Strings {
   openIn: string;
   googlePlay: string;
   appStore: string;
-  /** Small first line on the store badges; the store name stays untranslated. */
-  getItOn: string;
-  downloadOnThe: string;
   installHint: string;
   learnInStuddly: string;
   validUntil: (date: string) => string;
@@ -34,6 +31,8 @@ export interface Strings {
   privacy: string;
   terms: string;
   contact: string;
+  /** Button to the ready-made topics on studdly.app. Only where they exist in this language. */
+  readyTopics?: string;
 }
 
 /** Polish plural: 1 lekcja, 2–4 lekcje (not 12–14), 5+ lekcji. */
@@ -61,8 +60,6 @@ const en: Strings = {
   openIn: 'Open in',
   googlePlay: 'Get it on Google Play',
   appStore: 'Download on the App Store',
-  getItOn: 'Get it on',
-  downloadOnThe: 'Download on the',
   installHint: "Don't have Studdly yet? Install it, then tap the link again.",
   learnInStuddly: 'Learn it in Studdly',
   validUntil: (date) => `Link works until ${date}`,
@@ -98,8 +95,6 @@ const pl: Strings = {
   openIn: 'Otwórz w',
   googlePlay: 'Pobierz z Google Play',
   appStore: 'Pobierz z App Store',
-  getItOn: 'Pobierz z',
-  downloadOnThe: 'Pobierz z',
   installHint: 'Nie masz jeszcze Studdly? Zainstaluj aplikację i kliknij link jeszcze raz.',
   learnInStuddly: 'Ucz się w Studdly',
   validUntil: (date) => `Link działa do ${date}`,
@@ -123,6 +118,7 @@ const pl: Strings = {
   privacy: 'Polityka prywatności',
   terms: 'Regulamin',
   contact: 'Kontakt',
+  readyTopics: 'Zobacz gotowe tematy',
 };
 
 
@@ -135,8 +131,6 @@ const es: Strings = {
   openIn: 'Abrir en',
   googlePlay: 'Cons\u00edguelo en Google Play',
   appStore: 'Desc\u00e1rgalo en el App Store',
-  getItOn: 'Cons\u00edguelo en',
-  downloadOnThe: 'Desc\u00e1rgalo en',
   installHint: '\u00bfA\u00fan no tienes Studdly? Instalalo y vuelve a tocar el enlace.',
   learnInStuddly: 'Apr\u00e9ndelo en Studdly',
   validUntil: (date) => `El enlace funciona hasta el ${date}`,
@@ -171,8 +165,6 @@ const de: Strings = {
   openIn: '\u00d6ffnen in',
   googlePlay: 'Jetzt bei Google Play',
   appStore: 'Laden im App Store',
-  getItOn: 'Jetzt bei',
-  downloadOnThe: 'Laden im',
   installHint: 'Du hast Studdly noch nicht? Installiere es und tippe den Link noch einmal an.',
   learnInStuddly: 'Lern es in Studdly',
   validUntil: (date) => `Der Link funktioniert bis ${date}`,
@@ -207,8 +199,6 @@ const fr: Strings = {
   openIn: 'Ouvrir dans',
   googlePlay: 'Disponible sur Google Play',
   appStore: "T\u00e9l\u00e9charger dans l'App Store",
-  getItOn: 'Disponible sur',
-  downloadOnThe: 'T\u00e9l\u00e9charger dans',
   installHint: "Tu n'as pas encore Studdly\u202f? Installe l'appli, puis reclique sur le lien.",
   learnInStuddly: 'Apprends-le dans Studdly',
   validUntil: (date) => `Le lien marche jusqu'au ${date}`,
@@ -244,8 +234,6 @@ const uk: Strings = {
   openIn: '\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u0443',
   googlePlay: '\u0417\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0438\u0442\u0438 \u0437 Google Play',
   appStore: '\u0417\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0438\u0442\u0438 \u0437 App Store',
-  getItOn: '\u0417\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0438\u0442\u0438 \u0437',
-  downloadOnThe: '\u0417\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0438\u0442\u0438 \u0437',
   installHint: '\u0429\u0435 \u043d\u0435 \u043c\u0430\u0454\u0448 Studdly? \u0412\u0441\u0442\u0430\u043d\u043e\u0432\u0438 \u0437\u0430\u0441\u0442\u043e\u0441\u0443\u043d\u043e\u043a \u0456 \u043d\u0430\u0442\u0438\u0441\u043d\u0438 \u043f\u043e\u0441\u0438\u043b\u0430\u043d\u043d\u044f \u0449\u0435 \u0440\u0430\u0437.',
   learnInStuddly: '\u0412\u0438\u0432\u0447\u0438 \u0446\u0435 \u0443 Studdly',
   validUntil: (date) => `\u041f\u043e\u0441\u0438\u043b\u0430\u043d\u043d\u044f \u043f\u0440\u0430\u0446\u044e\u0454 \u0434\u043e ${date}`,
@@ -280,8 +268,6 @@ const hi: Strings = {
   openIn: '\u0916\u094b\u0932\u0947\u0902:',
   googlePlay: 'Google Play \u0938\u0947 \u092a\u093e\u090f\u0901',
   appStore: 'App Store \u0938\u0947 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902',
-  getItOn: '\u092a\u093e\u090f\u0901',
-  downloadOnThe: '\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902',
   installHint: 'Studdly \u0905\u092d\u0940 \u0924\u0915 \u0928\u0939\u0940\u0902 \u0939\u0948? \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u094b \u0914\u0930 \u0932\u093f\u0902\u0915 \u092b\u093f\u0930 \u0938\u0947 \u0926\u092c\u093e\u0913\u0964',
   learnInStuddly: 'Studdly \u092e\u0947\u0902 \u0938\u0940\u0916\u094b',
   validUntil: (date) => `\u0932\u093f\u0902\u0915 ${date} \u0924\u0915 \u0915\u093e\u092e \u0915\u0930\u0947\u0917\u093e`,
@@ -316,8 +302,6 @@ const id: Strings = {
   openIn: 'Buka di',
   googlePlay: 'Dapatkan di Google Play',
   appStore: 'Unduh di App Store',
-  getItOn: 'Dapatkan di',
-  downloadOnThe: 'Unduh di',
   installHint: 'Belum punya Studdly? Pasang dulu, lalu ketuk tautannya lagi.',
   learnInStuddly: 'Pelajari di Studdly',
   validUntil: (date) => `Tautan berlaku sampai ${date}`,

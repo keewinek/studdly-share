@@ -9,15 +9,8 @@ import { expiresAt, readPayload } from '../lib/store';
 import { count, countShare } from '../lib/metrics';
 
 
-/**
- * Inline monochrome store/chevron marks. They use SVG presentation attributes
- * (not inline CSS), so they pass the page's `style-src 'self'` CSP.
- * These are Studdly-styled marks, not Apple's/Google's official badge artwork.
- */
-const PLAY_MARK =
-  '<svg class="store-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087zm12.207 10.065 3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179zm0 2.067-11 10.933c.298.036.612-.016.906-.183l13.324-7.54zm8.474.242-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/></svg>';
-const APPLE_MARK =
-  '<svg class="store-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
+/** Languages with an official App Store badge from Apple; the rest get the English one. */
+const APP_STORE_BADGES = ['de', 'en', 'es', 'fr', 'id', 'pl', 'uk'];
 const CHEVRON_MARK =
   '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M9 4l8 8-8 8"/></svg>';
 
@@ -43,10 +36,10 @@ ${CHEVRON_MARK}
 </section>`;
 }
 
-function storeButton(href: string, mark: string, top: string, name: string, label: string): string {
-  return `<a class="btn store" href="${escapeHtml(href)}" aria-label="${escapeHtml(label)}">${mark}<span class="store-copy"><span class="store-top">${escapeHtml(top)}</span><span class="store-name">${escapeHtml(name)}</span></span></a>`;
+/** Official store badge, the same artwork as on studdly.app (see ai_context/DEEP_LINKS.md §2). */
+function storeBadge(href: string, image: string, label: string, width: number): string {
+  return `<a class="store" href="${escapeHtml(href)}"><img src="/badges/${image}" alt="${escapeHtml(label)}" width="${width}" height="48"></a>`;
 }
-
 
 export const landing = new Hono<AppContext>();
 
@@ -84,11 +77,11 @@ function openInAppUrl(env: Env, platform: Platform, code: string): string | null
 }
 
 function storeButtons(env: Env, t: Strings, platform: Platform, code?: string): string {
-  const play = storeButton(playUrl(env, code), PLAY_MARK, t.getItOn, 'Google Play', t.googlePlay);
-  const apple = storeButton(env.APP_STORE_URL, APPLE_MARK, t.downloadOnThe, 'App Store', t.appStore);
-  if (platform === 'android') return play;
-  if (platform === 'ios') return apple;
-  return play + apple;
+  const play = storeBadge(playUrl(env, code), `google-play-${t.lang}.png`, t.googlePlay, 161);
+  const appleLang = APP_STORE_BADGES.includes(t.lang) ? t.lang : 'en';
+  const apple = storeBadge(env.APP_STORE_URL, `app-store-${appleLang}.svg`, t.appStore, 144);
+  const badges = platform === 'android' ? play : platform === 'ios' ? apple : play + apple;
+  return `<div class="stores">${badges}</div>`;
 }
 
 interface PageParts {
@@ -123,7 +116,7 @@ function page({ t, env, title, description, canonical, appArgument, body }: Page
 <meta property="og:url" content="${escapeHtml(canonical)}">
 <meta property="og:image" content="${base}/icon.png">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#05070B">
 ${smartBanner}
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/styles.css">
@@ -149,7 +142,10 @@ export function messagePage(c: Context<AppContext>, t: Strings, heading: string,
     body: `<img class="sloth" src="/sloth.png" alt="" width="160" height="240">
 <h1>${escapeHtml(heading)}</h1>
 <p class="muted">${escapeHtml(text)}</p>
-<div class="actions">${storeButtons(c.env, t, platform)}</div>`,
+<div class="actions">
+${t.readyTopics ? `<a class="btn primary" href="${escapeHtml(c.env.READY_TOPICS_URL)}">${escapeHtml(t.readyTopics)}</a>` : ''}
+${storeButtons(c.env, t, platform)}
+</div>`,
   });
   return c.body(html, status, { ...PAGE_HEADERS, 'Cache-Control': 'public, max-age=60' });
 }

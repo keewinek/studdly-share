@@ -13,7 +13,7 @@ export const CODE_PATTERN = /^[23456789BCDFGHJKLMNPQRSTVWXYZbcdfghjkmnpqrstvwxyz
  * CODE_PATTERN anyway (they contain vowels or dots), and tests assert that
  * stays true — but the landing route also checks this list explicitly.
  */
-export const RESERVED_PATHS = ['admin', 'api', '.well-known', 'robots.txt', 'favicon.ico', 'icon.png', 'logotype.png', 'sloth.png', 'styles.css', 'admin.css', 'admin.js', 'report.js', 'fonts'] as const;
+export const RESERVED_PATHS = ['admin', 'api', '.well-known', 'robots.txt', 'favicon.ico', 'icon.png', 'logotype.png', 'sloth.png', 'styles.css', 'admin.css', 'admin.js', 'report.js', 'fonts', 'badges'] as const;
 
 export function isValidCode(value: string): boolean {
   return CODE_PATTERN.test(value) && !(RESERVED_PATHS as readonly string[]).includes(value);

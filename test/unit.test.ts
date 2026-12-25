@@ -118,8 +118,6 @@ describe('landing language', () => {
       expect(t.lessons(5)).toContain('5');
       expect(t.questions(2)).toContain('2');
       expect(t.openIn.length).toBeGreaterThan(0);
-      expect(t.getItOn.length).toBeGreaterThan(0);
-      expect(t.downloadOnThe.length).toBeGreaterThan(0);
       expect(t.validUntil('1.1.2030')).toContain('1.1.2030');
       expect(Object.values(t.reasons).every((r) => r.length > 0)).toBe(true);
     }
